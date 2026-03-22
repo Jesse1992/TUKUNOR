@@ -1,0 +1,215 @@
+/*
+ * viewport-base.css
+ * Base layout for frontend-slides presentations.
+ * Uses viewport units throughout so slides scale to any display size.
+ * Include this before any style preset.
+ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables (overridden by presets) ── */
+:root {
+  --bg:           #ffffff;
+  --bg-alt:       #f5f5f5;
+  --fg:           #1a1a1a;
+  --fg-muted:     #666666;
+  --accent:       #0066cc;
+  --accent-2:     #e8f0fe;
+  --heading-font: system-ui, sans-serif;
+  --body-font:    system-ui, sans-serif;
+  --heading-weight: 700;
+  --slide-radius: 0px;
+  --shadow:       none;
+
+  /* Layout */
+  --slide-w:      100vw;
+  --slide-h:      100vh;
+  --slide-pad-x:  5vw;
+  --slide-pad-y:  4vh;
+  --gap:          2vh;
+}
+
+/* ── Page / body ── */
+html, body {
+  width:  100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+  font-family: var(--body-font);
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+/* ── Slide container ── */
+#deck {
+  position: relative;
+  width:  var(--slide-w);
+  height: var(--slide-h);
+}
+
+/* ── Individual slide ── */
+.slide {
+  position: absolute;
+  inset: 0;
+  width:   var(--slide-w);
+  height:  var(--slide-h);
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Hidden by default; shown via JS */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Typography ── */
+h1 {
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  font-size: clamp(1.6rem, 3.5vw, 5rem);
+  line-height: 1.15;
+  color: var(--fg);
+  margin-bottom: var(--gap);
+}
+
+h2 {
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  font-size: clamp(1.2rem, 2.6vw, 3.8rem);
+  line-height: 1.2;
+  color: var(--fg-muted);
+  margin-bottom: var(--gap);
+}
+
+h3 {
+  font-family: var(--heading-font);
+  font-size: clamp(1rem, 2vw, 2.8rem);
+  color: var(--accent);
+  margin-bottom: calc(var(--gap) * 0.6);
+}
+
+p {
+  font-size: clamp(0.9rem, 1.6vw, 2.2rem);
+  color: var(--fg);
+  margin-bottom: var(--gap);
+  max-width: 80vw;
+}
+
+/* ── Lists ── */
+ul, ol {
+  font-size: clamp(0.9rem, 1.6vw, 2.2rem);
+  padding-left: 3vw;
+  margin-bottom: var(--gap);
+}
+
+li {
+  margin-bottom: 0.5em;
+  line-height: 1.4;
+}
+
+/* ── Code ── */
+code {
+  font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+  font-size: 0.88em;
+  background: var(--bg-alt);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+pre {
+  font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+  font-size: clamp(0.7rem, 1.3vw, 1.8rem);
+  background: var(--bg-alt);
+  padding: 2vh 2vw;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: var(--gap);
+  line-height: 1.5;
+  max-width: 88vw;
+}
+
+/* ── Images ── */
+img {
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: var(--slide-radius);
+}
+
+/* ── Two-column layout helper ── */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  align-items: start;
+  width: 100%;
+}
+
+.cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* ── Callout / highlight box ── */
+.callout {
+  background: var(--accent-2);
+  border-left: 4px solid var(--accent);
+  padding: 1.5vh 2vw;
+  border-radius: 0 var(--slide-radius) var(--slide-radius) 0;
+  margin-bottom: var(--gap);
+}
+
+/* ── Slide counter ── */
+#counter {
+  position: fixed;
+  bottom: 1.5vh;
+  right: 2vw;
+  font-size: clamp(0.6rem, 1vw, 1.4rem);
+  color: var(--fg-muted);
+  opacity: 0.7;
+  user-select: none;
+  z-index: 100;
+}
+
+/* ── Progress bar ── */
+#progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+  z-index: 100;
+}
+
+/* ── Print: one slide per page ── */
+@media print {
+  html, body { overflow: visible; background: white; }
+  #deck { width: 100%; height: auto; }
+  .slide {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    pointer-events: auto;
+    page-break-after: always;
+    break-after: page;
+    width: 100%;
+    height: 100vh;
+    padding: 5%;
+  }
+  #counter, #progress { display: none; }
+}
