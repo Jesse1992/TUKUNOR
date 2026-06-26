@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'VT323', monospace;
+  --color-crt-bg: #1a1410;
+  --color-crt-wood: #3d2b1f;
+  --color-crt-glow: #7cfc00;
+  --color-crt-amber: #ffb000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(ellipse at 50% 0%, #2a2018 0%, transparent 60%),
+    linear-gradient(180deg, #120e0a 0%, #1a1410 40%, #0d0a08 100%);
+  color: #e8dcc8;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 176, 0, 0.35);
+  color: #fff;
+}
